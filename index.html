@@ -505,7 +505,7 @@ button:disabled {
 
     <div class="level-title">LEVEL ONE · THE NIGHT MARKET</div>
     <h2>Find the pairs</h2>
-    <p>Flip the cards and match all six pairs.</p>
+    <p>Flip the cards and match all ten pairs.</p>
 
     <div class="panel">
       <div class="stats">
@@ -761,7 +761,7 @@ function createMemoryGame() {
   matched = 0;
 
   document.getElementById('moves').textContent = '0';
-  document.getElementById('pairs').textContent = '0 / 6';
+  document.getElementById('pairs').textContent = '0 / ' + symbols.length;
   document.getElementById('progress1').style.width = '0%';
   document.getElementById('memoryComplete').style.display = 'none';
 
@@ -811,12 +811,12 @@ function flipCard(card,symbol) {
 
     matched++;
 
-    document.getElementById('pairs').textContent = matched + ' / 6';
+    document.getElementById('pairs').textContent = matched + ' / ' + symbols.length;
 
     firstCard = null;
     secondCard = null;
 
-    if (matched === 6) {
+    if (matched === symbols.length) {
       document.getElementById('progress1').style.width = '33%';
       document.getElementById('memoryComplete').style.display = 'block';
     }
