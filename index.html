@@ -1,10 +1,12 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tokyo After Dark</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
 
@@ -13,12 +15,11 @@
   --light:#ffc2dc;
   --purple:#a88bd5;
   --dark:#100d19;
-  --panel:#21192e;
   --muted:#b8aabe;
   --white:#fff8fc;
 }
 
-* {box-sizing:border-box}
+* { box-sizing:border-box; }
 
 body {
   margin:0;
@@ -56,9 +57,13 @@ body:before {
   text-align:center;
 }
 
-.screen.active {display:flex}
+.screen.active { display:flex; }
 
-.container {width:100%;max-width:650px;margin:auto}
+.container {
+  width:100%;
+  max-width:650px;
+  margin:auto;
+}
 
 .eyebrow,.level-title {
   color:var(--pink);
@@ -84,9 +89,16 @@ h2 {
   margin:0 0 12px;
 }
 
-p {color:var(--muted);line-height:1.7;font-size:15px}
+p {
+  color:var(--muted);
+  line-height:1.7;
+  font-size:15px;
+}
 
-.subtitle {max-width:460px;margin:0 auto 28px}
+.subtitle {
+  max-width:460px;
+  margin:0 auto 28px;
+}
 
 .japanese {
   color:var(--light);
@@ -95,7 +107,17 @@ p {color:var(--muted);line-height:1.7;font-size:15px}
   margin-bottom:15px;
 }
 
-button {border:0;font:inherit;cursor:pointer;transition:.2s}
+button {
+  border:0;
+  font:inherit;
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:disabled {
+  cursor:default;
+  opacity:.75;
+}
 
 .primary {
   padding:15px 30px;
@@ -106,7 +128,10 @@ button {border:0;font:inherit;cursor:pointer;transition:.2s}
   box-shadow:0 7px 30px #e58fbd35;
 }
 
-.primary:hover {transform:translateY(-3px);box-shadow:0 10px 35px #e58fbd65}
+.primary:hover:not(:disabled) {
+  transform:translateY(-3px);
+  box-shadow:0 10px 35px #e58fbd65;
+}
 
 .secondary {
   padding:12px 22px;
@@ -117,10 +142,35 @@ button {border:0;font:inherit;cursor:pointer;transition:.2s}
   margin-top:15px;
 }
 
-.progress-wrap {width:100%;max-width:500px;margin:0 auto 28px;text-align:left}
-.progress-label {display:flex;justify-content:space-between;color:var(--muted);font-size:11px;letter-spacing:2px;margin-bottom:9px}
-.progress {height:5px;background:#ffffff18;border-radius:10px;overflow:hidden}
-.progress-fill {height:100%;width:0%;background:linear-gradient(90deg,var(--pink),var(--purple));transition:width .4s}
+.progress-wrap {
+  width:100%;
+  max-width:500px;
+  margin:0 auto 28px;
+  text-align:left;
+}
+
+.progress-label {
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:2px;
+  margin-bottom:9px;
+}
+
+.progress {
+  height:5px;
+  background:#ffffff18;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.progress-fill {
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--pink),var(--purple));
+  transition:width .4s;
+}
 
 .panel {
   background:#ffffff09;
@@ -132,36 +182,59 @@ button {border:0;font:inherit;cursor:pointer;transition:.2s}
   box-shadow:0 15px 50px #00000025;
 }
 
-.small-note {font-size:12px;color:#a99ab0}
-.stats {display:flex;justify-content:center;gap:30px;color:var(--muted);font-size:13px}
-.stats strong {color:var(--light)}
+.small-note {
+  font-size:12px;
+  color:#a99ab0;
+}
 
-/* MEMORY */
+.stats {
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.stats strong { color:var(--light); }
+
+/* MEMORY MATCHING */
 
 .memory-grid {
   display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:10px;
-  max-width:430px;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  max-width:420px;
   margin:25px auto;
 }
 
 .memory-card {
   aspect-ratio:1;
-  border-radius:15px;
+  border-radius:16px;
   background:linear-gradient(145deg,#392a48,#211a31);
   border:1px solid #d99be944;
   color:var(--light);
-  font-size:clamp(24px,7vw,37px);
+  font-size:clamp(27px,8vw,43px);
   display:flex;
   align-items:center;
   justify-content:center;
-  min-width:0;
 }
 
-.memory-card:hover:not(.matched) {border-color:var(--pink)}
-.memory-card.matched {background:#754d6b;border-color:var(--pink);opacity:.7;cursor:default}
-.memory-card.revealed {background:#f3b1d4;color:#28172d}
+.memory-card:hover:not(.matched) {
+  border-color:var(--pink);
+  transform:scale(1.03);
+}
+
+.memory-card.matched {
+  background:#754d6b;
+  border-color:var(--pink);
+  opacity:.7;
+  cursor:default;
+}
+
+.memory-card.revealed {
+  background:#f3b1d4;
+  color:#28172d;
+}
 
 /* WORD PUZZLE */
 
@@ -188,12 +261,22 @@ button {border:0;font:inherit;cursor:pointer;transition:.2s}
   text-transform:uppercase;
 }
 
-.answer-input:focus {border-color:var(--pink)}
-.feedback {min-height:25px;font-size:13px;color:var(--light);margin:12px}
+.answer-input:focus { border-color:var(--pink); }
+
+.feedback {
+  min-height:25px;
+  font-size:13px;
+  color:var(--light);
+  margin:12px;
+}
 
 /* QUIZ */
 
-.quiz-options {display:grid;gap:11px;margin:22px 0}
+.quiz-options {
+  display:grid;
+  gap:11px;
+  margin:22px 0;
+}
 
 .quiz-option {
   padding:15px;
@@ -202,23 +285,25 @@ button {border:0;font:inherit;cursor:pointer;transition:.2s}
   background:#ffffff0b;
   border:1px solid #ffffff1c;
   color:var(--white);
+  line-height:1.5;
 }
 
-.quiz-option:hover {border-color:var(--pink);background:#f08ab51a}
-.quiz-option.correct {background:#416d5940;border-color:#85cba4}
-.quiz-option.wrong {background:#a44c6540;border-color:#e98ca5}
-.quiz-option:disabled {cursor:default}
+.quiz-option:hover:not(:disabled) {
+  border-color:var(--pink);
+  background:#f08ab51a;
+}
+
+.quiz-option.correct {
+  background:#416d5940;
+  border-color:#85cba4;
+}
+
+.quiz-option.wrong {
+  background:#a44c6540;
+  border-color:#e98ca5;
+}
 
 /* DIGIT REWARDS */
-
-.reward-number {
-  font-family:'Playfair Display',serif;
-  font-size:100px;
-  color:#ffd1e7;
-  text-shadow:0 0 35px #f08ab5;
-  line-height:1.2;
-  margin:20px 0;
-}
 
 .reward-card {
   background:linear-gradient(145deg,#39253e,#21192e);
@@ -237,7 +322,16 @@ button {border:0;font:inherit;cursor:pointer;transition:.2s}
   font-weight:800;
 }
 
-/* LOCK */
+.reward-number {
+  font-family:'Playfair Display',serif;
+  font-size:100px;
+  color:#ffd1e7;
+  text-shadow:0 0 35px #f08ab5;
+  line-height:1.2;
+  margin:20px 0;
+}
+
+/* LOCKED DOOR */
 
 .lock {
   max-width:430px;
@@ -248,7 +342,10 @@ button {border:0;font:inherit;cursor:pointer;transition:.2s}
   border-radius:22px;
 }
 
-.lock-icon {font-size:55px;margin-bottom:15px}
+.lock-icon {
+  font-size:55px;
+  margin-bottom:15px;
+}
 
 .code-input {
   width:190px;
@@ -264,8 +361,8 @@ button {border:0;font:inherit;cursor:pointer;transition:.2s}
   margin:15px 0;
 }
 
-.code-input::placeholder {color:#826a87}
-.code-input:focus {border-color:var(--light)}
+.code-input::placeholder { color:#826a87; }
+.code-input:focus { border-color:var(--light); }
 
 .door {
   width:220px;
@@ -278,8 +375,9 @@ button {border:0;font:inherit;cursor:pointer;transition:.2s}
   display:flex;
   align-items:center;
   justify-content:center;
-  flex-direction:column;
   position:relative;
+  transition:transform 1.3s,opacity 1.3s;
+  transform-origin:left center;
 }
 
 .door-knob {
@@ -292,11 +390,45 @@ button {border:0;font:inherit;cursor:pointer;transition:.2s}
   border-radius:50%;
 }
 
-.door.open {animation:openDoor 1.2s forwards}
+.door.open {
+  transform:perspective(600px) rotateY(-65deg);
+  opacity:.3;
+}
 
-@keyframes openDoor {
-  0% {transform:perspective(600px) rotateY(0)}
-  100% {transform:perspective(600px) rotateY(-65deg);opacity:.35}
+.final-line {
+  color:#f6c4dd;
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+  line-height:1.7;
+  max-width:450px;
+  margin:25px auto;
+}
+
+/* FINAL NANA REVEAL */
+
+.nana-picture {
+  width:100%;
+  max-width:390px;
+  max-height:430px;
+  object-fit:cover;
+  border-radius:18px;
+  border:1px solid #e9a6d5;
+  box-shadow:0 0 35px #e9a6d533;
+  margin:15px auto;
+  display:block;
+}
+
+.image-fallback {
+  display:none;
+  max-width:390px;
+  margin:15px auto;
+  padding:45px 20px;
+  background:linear-gradient(145deg,#39253e,#21192e);
+  border:1px solid #e9a6d566;
+  border-radius:18px;
+  color:var(--light);
+  font-family:'Playfair Display',serif;
+  font-size:35px;
 }
 
 .reveal-title {
@@ -315,7 +447,11 @@ button {border:0;font:inherit;cursor:pointer;transition:.2s}
   margin-top:25px;
 }
 
-.reveal-emoji {font-size:35px;letter-spacing:10px;margin:15px 0}
+.reveal-emoji {
+  font-size:35px;
+  letter-spacing:10px;
+  margin:15px 0;
+}
 
 .ticket {
   border:1px dashed #e9a6d5;
@@ -326,21 +462,17 @@ button {border:0;font:inherit;cursor:pointer;transition:.2s}
   background:#ffffff08;
 }
 
-.final-line {
-  color:#f6c4dd;
-  font-family:'Playfair Display',serif;
-  font-size:22px;
-  line-height:1.7;
-  max-width:450px;
-  margin:25px auto;
+.footer {
+  color:#8e7e99;
+  font-size:11px;
+  letter-spacing:2px;
+  margin-top:30px;
 }
 
-.footer {color:#8e7e99;font-size:11px;letter-spacing:2px;margin-top:30px}
-
 @media(max-width:420px) {
-  .panel {padding:18px 13px}
-  .memory-grid {gap:7px}
-  .memory-card {border-radius:11px}
+  .panel { padding:18px 13px; }
+  .memory-grid { gap:8px; }
+  .memory-card { border-radius:11px; }
 }
 </style>
 </head>
@@ -365,25 +497,27 @@ button {border:0;font:inherit;cursor:pointer;transition:.2s}
   </div>
 </section>
 
-<!-- LEVEL 1 -->
+<!-- LEVEL 1: PERSONAL MEMORY GAME -->
 <section class="screen" id="memory">
   <div class="container">
     <div class="progress-wrap">
       <div class="progress-label"><span>YOUR JOURNEY</span><span>01 / 03</span></div>
       <div class="progress"><div class="progress-fill" id="progress1"></div></div>
     </div>
+
     <div class="level-title">LEVEL ONE · THE NIGHT MARKET</div>
     <h2>Find the pairs</h2>
-    <p>Flip the cards and match all eight pairs to explore the city.</p>
+    <p>Flip the cards and match all six pairs.</p>
 
     <div class="panel">
       <div class="stats">
         <span>Moves: <strong id="moves">0</strong></span>
-        <span>Pairs: <strong id="pairs">0 / 8</strong></span>
+        <span>Pairs: <strong id="pairs">0 / 6</strong></span>
       </div>
       <div class="memory-grid" id="memoryGrid"></div>
       <p class="small-note">A little patience goes a long way.</p>
     </div>
+
     <div id="memoryComplete" style="display:none;margin-top:22px">
       <p>You've completed the night market challenge!</p>
       <button class="primary" onclick="showScreen('reward1')">COLLECT YOUR REWARD →</button>
@@ -391,28 +525,31 @@ button {border:0;font:inherit;cursor:pointer;transition:.2s}
   </div>
 </section>
 
-<!-- DIGIT ONE -->
+<!-- DIGIT 1 -->
 <section class="screen" id="reward1">
   <div class="container">
     <div class="eyebrow">CHALLENGE ONE COMPLETE</div>
     <h2>Your first secret digit</h2>
     <p>You've earned the first piece of the door's code.</p>
+
     <div class="reward-card">
       <div class="digit-label">DIGIT 01</div>
       <div class="reward-number">7</div>
       <p>Keep this number safe. You'll need it later.</p>
     </div>
-    <button class="primary" onclick="showScreen('words')">CONTINUE YOUR JOURNEY →</button>
+
+    <button class="primary" onclick="startWords()">CONTINUE YOUR JOURNEY →</button>
   </div>
 </section>
 
-<!-- LEVEL 2 -->
+<!-- LEVEL 2: WORD SCRAMBLE -->
 <section class="screen" id="words">
   <div class="container">
     <div class="progress-wrap">
       <div class="progress-label"><span>YOUR JOURNEY</span><span>02 / 03</span></div>
       <div class="progress"><div class="progress-fill" style="width:33%"></div></div>
     </div>
+
     <div class="level-title">LEVEL TWO · LOST IN TOKYO</div>
     <h2>Unscramble the words</h2>
     <p>These Japanese words have lost their way. Can you put them back together?</p>
@@ -420,7 +557,8 @@ button {border:0;font:inherit;cursor:pointer;transition:.2s}
     <div class="panel">
       <div class="small-note" id="wordCount">WORD 1 OF 5</div>
       <div class="scramble" id="scramble">URAKAS</div>
-      <div class="hint" id="hint">Hint: A beautiful springtime sight.</div>
+      <div id="hint" class="small-note">Hint: Cherry blossoms in spring.</div>
+      <br>
       <input class="answer-input" id="wordInput" placeholder="YOUR ANSWER" autocomplete="off">
       <div class="feedback" id="wordFeedback"></div>
       <button class="primary" onclick="checkWord()">CHECK ANSWER</button>
@@ -429,35 +567,38 @@ button {border:0;font:inherit;cursor:pointer;transition:.2s}
   </div>
 </section>
 
-<!-- DIGIT TWO -->
+<!-- DIGIT 2 -->
 <section class="screen" id="reward2">
   <div class="container">
     <div class="eyebrow">CHALLENGE TWO COMPLETE</div>
     <h2>Your second secret digit</h2>
     <p>Another piece of the mystery is yours.</p>
+
     <div class="reward-card">
       <div class="digit-label">DIGIT 02</div>
-      <div class="reward-number">0</div>
+      <div class="reward-number">7</div>
       <p>Two digits collected. One more to go.</p>
     </div>
-    <button class="primary" onclick="showScreen('quiz')">CONTINUE YOUR JOURNEY →</button>
+
+    <button class="primary" onclick="startQuiz()">CONTINUE YOUR JOURNEY →</button>
   </div>
 </section>
 
-<!-- LEVEL 3 -->
+<!-- LEVEL 3: PERSONAL QUIZ -->
 <section class="screen" id="quiz">
   <div class="container">
     <div class="progress-wrap">
       <div class="progress-label"><span>YOUR JOURNEY</span><span>03 / 03</span></div>
-      <div class="progress"><div class="progress-fill" style="width:66%"></div></div>
+      <div class="progress"><div class="progress-fill" id="progress3" style="width:66%"></div></div>
     </div>
+
     <div class="level-title">LEVEL THREE · MIDNIGHT DISTRICT</div>
-    <h2>One last challenge</h2>
-    <p>Five quick questions before you earn the final digit.</p>
+    <h2>How well do you know us?</h2>
+    <p>Five little questions. Let's see how well you know your person.</p>
 
     <div class="panel">
       <div class="small-note" id="quizCount">QUESTION 1 OF 5</div>
-      <h3 id="question" style="font-size:20px;line-height:1.5">Which city is famous for the Shibuya Crossing?</h3>
+      <h3 id="question" style="font-size:20px;line-height:1.5"></h3>
       <div class="quiz-options" id="quizOptions"></div>
       <div class="feedback" id="quizFeedback"></div>
       <button class="primary" id="nextQuestion" style="display:none" onclick="advanceQuiz()">NEXT QUESTION →</button>
@@ -465,18 +606,20 @@ button {border:0;font:inherit;cursor:pointer;transition:.2s}
   </div>
 </section>
 
-<!-- DIGIT THREE -->
+<!-- DIGIT 3 -->
 <section class="screen" id="reward3">
   <div class="container">
     <div class="eyebrow">FINAL CHALLENGE COMPLETE</div>
     <h2>Your final secret digit</h2>
     <p>You've collected every piece of the mystery.</p>
+
     <div class="reward-card">
       <div class="digit-label">DIGIT 03</div>
-      <div class="reward-number">7</div>
+      <div class="reward-number">0</div>
       <p>All three digits are yours. It's time to find the door.</p>
     </div>
-    <button class="primary" onclick="showScreen('lock')">FIND THE LOCKED DOOR →</button>
+
+    <button class="primary" onclick="openLock()">FIND THE LOCKED DOOR →</button>
   </div>
 </section>
 
@@ -487,7 +630,7 @@ button {border:0;font:inherit;cursor:pointer;transition:.2s}
     <h2>You've found the door.</h2>
     <p class="subtitle">
       Three challenges. Three secret digits.<br>
-      Can you remember the code and unlock what's waiting inside?
+      Now try different combinations to open the door.
     </p>
 
     <div class="door" id="door">
@@ -496,28 +639,45 @@ button {border:0;font:inherit;cursor:pointer;transition:.2s}
 
     <div class="lock">
       <div class="lock-icon">🔐</div>
-      <div class="digit-label">ENTER THE THREE-DIGIT CODE</div>
+      <div class="digit-label">ENTER A THREE-DIGIT CODE</div>
+      <p class="small-note">Arrange your three numbers and see if you can get inside.</p>
+
       <input
         class="code-input"
         id="codeInput"
-        type="password"
+        type="text"
         inputmode="numeric"
         maxlength="3"
         placeholder="•••"
         autocomplete="off"
         aria-label="Enter three-digit code"
       >
+
       <div class="feedback" id="lockFeedback"></div>
-      <button class="primary" onclick="unlockDoor()">UNLOCK THE DOOR ✦</button>
+      <button class="primary" id="unlockButton" onclick="unlockDoor()">UNLOCK THE DOOR ✦</button>
     </div>
   </div>
 </section>
 
-<!-- REVEAL -->
+<!-- FINAL REVEAL -->
 <section class="screen" id="reveal">
   <div class="container">
     <div class="eyebrow">YOUR CHRISTMAS SURPRISE</div>
     <div class="japanese">特別な夜</div>
+
+    <h1 class="reveal-title">YOU FOUND IT.</h1>
+
+    <!-- Upload an image named nana.jpg to your GitHub repository -->
+    <img
+      src="nana.jpg"
+      alt="Nana anime artwork"
+      class="nana-picture"
+      id="nanaPicture"
+      onerror="this.style.display='none';document.getElementById('imageFallback').style.display='block';"
+    >
+
+    <div class="image-fallback" id="imageFallback">NANA ♡ ナナ</div>
+
     <h1 class="reveal-title">TONIGHT,<br>WE'RE WATCHING<br>NANA.</h1>
 
     <div class="reveal-card">
@@ -527,6 +687,7 @@ button {border:0;font:inherit;cursor:pointer;transition:.2s}
         Roses, chocolates, your favorite snacks,
         a new TV, and a cozy night together.
       </p>
+
       <div class="ticket">
         <div class="eyebrow">ONE SPECIAL DATE NIGHT</div>
         <div style="font-family:'Playfair Display',serif;font-size:25px">NANA · Movie Night</div>
@@ -536,22 +697,41 @@ button {border:0;font:inherit;cursor:pointer;transition:.2s}
 
     <p class="final-line">
       Merry Christmas, my love. ❤️<br>
-      I wanted to make tonight a little special for you.
+      I can't wait to spend tonight with you.<br>
+      Thank you for being my favorite person,
+      my happiness, and my home.<br>
+      Here's to many more little adventures together.
     </p>
+
     <div class="footer">MADE WITH LOVE · JUST FOR YOU</div>
   </div>
 </section>
 
 <script>
-// NAVIGATION
+
+// GENERAL NAVIGATION
+
 function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.classList.remove('active');
+  });
+
   document.getElementById(id).classList.add('active');
   window.scrollTo(0,0);
 }
 
-// LEVEL 1: MEMORY MATCH
-const symbols = ['🍡','🌸','🐈','🍜','🎐','🍵','🗼','🎎'];
+
+// LEVEL 1: MEMORY MATCHING GAME
+
+const symbols = [
+  '🥟',
+  '🍣',
+  '🍸',
+  '🍛',
+  '🏞️',
+  '🎬'
+];
+
 let firstCard = null;
 let secondCard = null;
 let lockBoard = false;
@@ -564,7 +744,14 @@ function startGame() {
 }
 
 function createMemoryGame() {
-  const cards = [...symbols,...symbols].sort(() => Math.random() - .5);
+  const cards = [...symbols,...symbols];
+
+  // Properly shuffle the cards
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cards[i],cards[j]] = [cards[j],cards[i]];
+  }
+
   firstCard = null;
   secondCard = null;
   lockBoard = false;
@@ -572,7 +759,7 @@ function createMemoryGame() {
   matched = 0;
 
   document.getElementById('moves').textContent = '0';
-  document.getElementById('pairs').textContent = '0 / 8';
+  document.getElementById('pairs').textContent = '0 / 6';
   document.getElementById('progress1').style.width = '0%';
   document.getElementById('memoryComplete').style.display = 'none';
 
@@ -581,17 +768,24 @@ function createMemoryGame() {
 
   cards.forEach(symbol => {
     const card = document.createElement('button');
+
     card.className = 'memory-card';
     card.textContent = '✦';
     card.setAttribute('aria-label','Hidden card');
+
     card.onclick = () => flipCard(card,symbol);
+
     grid.appendChild(card);
   });
 }
 
 function flipCard(card,symbol) {
-  if (lockBoard || card.classList.contains('matched') ||
-      card === firstCard || card.classList.contains('revealed')) return;
+  if (
+    lockBoard ||
+    card.classList.contains('matched') ||
+    card === firstCard ||
+    card.classList.contains('revealed')
+  ) return;
 
   card.textContent = symbol;
   card.classList.add('revealed');
@@ -603,30 +797,38 @@ function flipCard(card,symbol) {
 
   secondCard = card;
   moves++;
+
   document.getElementById('moves').textContent = moves;
 
   if (firstCard.textContent === secondCard.textContent) {
     firstCard.classList.add('matched');
     secondCard.classList.add('matched');
+
     firstCard.classList.remove('revealed');
     secondCard.classList.remove('revealed');
+
     matched++;
 
-    document.getElementById('pairs').textContent = matched + ' / 8';
+    document.getElementById('pairs').textContent = matched + ' / 6';
+
     firstCard = null;
     secondCard = null;
 
-    if (matched === 8) {
+    if (matched === 6) {
       document.getElementById('progress1').style.width = '33%';
       document.getElementById('memoryComplete').style.display = 'block';
     }
+
   } else {
     lockBoard = true;
+
     setTimeout(() => {
       firstCard.textContent = '✦';
       secondCard.textContent = '✦';
+
       firstCard.classList.remove('revealed');
       secondCard.classList.remove('revealed');
+
       firstCard = null;
       secondCard = null;
       lockBoard = false;
@@ -634,28 +836,59 @@ function flipCard(card,symbol) {
   }
 }
 
-// LEVEL 2: WORD SCRAMBLE
+
+// LEVEL 2: JAPANESE WORD SCRAMBLE
+
 const words = [
-  {answer:'SAKURA',scramble:'URAKAS',hint:'Cherry blossoms in spring.'},
-  {answer:'NEKO',scramble:'KONE',hint:'A little animal that loves to nap.'},
-  {answer:'YORU',scramble:'RUYO',hint:'The time when the stars come out.'},
-  {answer:'HOSHI',scramble:'SHOHI',hint:'Something shining in the night sky.'},
-  {answer:'KAWAII',scramble:'WAKIAI',hint:'The Japanese word for cute.'}
+  {
+    answer:'SAKURA',
+    scramble:'URAKAS',
+    hint:'Cherry blossoms in spring.'
+  },
+  {
+    answer:'NEKO',
+    scramble:'KONE',
+    hint:'A little animal that loves to nap.'
+  },
+  {
+    answer:'YORU',
+    scramble:'RUYO',
+    hint:'The time when the stars come out.'
+  },
+  {
+    answer:'HOSHI',
+    scramble:'SHOHI',
+    hint:'Something shining in the night sky.'
+  },
+  {
+    answer:'KAWAII',
+    scramble:'WAKIAI',
+    hint:'The Japanese word for cute.'
+  }
 ];
 
 let wordIndex = 0;
 let wordSolved = false;
 
+function startWords() {
+  wordIndex = 0;
+  showScreen('words');
+  loadWord();
+}
+
 function loadWord() {
   wordSolved = false;
+
   const word = words[wordIndex];
 
   document.getElementById('wordCount').textContent =
-    `WORD ${wordIndex+1} OF ${words.length}`;
+    `WORD ${wordIndex + 1} OF ${words.length}`;
+
   document.getElementById('scramble').textContent = word.scramble;
   document.getElementById('hint').textContent = 'Hint: ' + word.hint;
   document.getElementById('wordInput').value = '';
   document.getElementById('wordFeedback').textContent = '';
+
   document.getElementById('wordInput').focus();
 }
 
@@ -668,17 +901,20 @@ function checkWord() {
 
   if (answer === words[wordIndex].answer) {
     wordSolved = true;
+
     feedback.textContent = '✓ Correct! Another piece of the city unlocked.';
     feedback.style.color = '#a8e6bd';
 
     setTimeout(() => {
       wordIndex++;
+
       if (wordIndex < words.length) {
         loadWord();
       } else {
         showScreen('reward2');
       }
     },900);
+
   } else {
     feedback.textContent = 'Not quite! Give it another try.';
     feedback.style.color = '#f3a6bd';
@@ -686,66 +922,101 @@ function checkWord() {
   }
 }
 
-document.getElementById('wordInput').addEventListener('keydown',e => {
-  if (e.key === 'Enter') checkWord();
+document.getElementById('wordInput').addEventListener('keydown',event => {
+  if (event.key === 'Enter') checkWord();
 });
 
-// LEVEL 3: JAPANESE QUIZ
+
+// LEVEL 3: PERSONAL COUPLE QUIZ
+
 const questions = [
   {
-    q:'Which city is famous for the Shibuya Crossing?',
-    options:['Osaka','Tokyo','Kyoto','Sapporo'],
-    answer:'Tokyo'
+    q:'What is my favorite name to call you?',
+    options:['Baby','Sanu','Maya','Chyantu'],
+    answer:'Chyantu'
   },
   {
-    q:'What is the Japanese word for a cat?',
-    options:['Neko','Sakura','Mizu','Hana'],
-    answer:'Neko'
+    q:'What is my favorite thing about you?',
+    options:[
+      'Your kindness',
+      'Your forgiving nature',
+      'Your ass',
+      'Your heart',
+      'All of the above'
+    ],
+    answer:'All of the above'
   },
   {
-    q:'Which food is traditionally made with vinegared rice?',
-    options:['Ramen','Tempura','Sushi','Mochi'],
-    answer:'Sushi'
+    q:'What is your favorite number?',
+    options:['6','7','3','0'],
+    answer:'7'
   },
   {
-    q:'What is a Japanese cherry blossom called?',
-    options:['Hoshi','Sakura','Yoru','Kumo'],
-    answer:'Sakura'
+    q:'What is my favorite thing that you cook?',
+    options:[
+      'Biryani',
+      'Soupy chicken and rice',
+      'Your OG breakfast',
+      'Kaalo daal, aalu ko achar, one veggie/chicken, rice'
+    ],
+    answer:'Soupy chicken and rice'
   },
   {
-    q:'What does "arigatou" mean?',
-    options:['Hello','Good night','Thank you','Goodbye'],
-    answer:'Thank you'
+    q:'Where do I want to see us in the future?',
+    options:[
+      'Broken up',
+      'Together',
+      'Hopefully happily married',
+      'Always in each other’s life in any shape or form'
+    ],
+    answer:'Always in each other’s life in any shape or form'
   }
 ];
 
 let quizIndex = 0;
 let questionAnswered = false;
 
+function startQuiz() {
+  // This explicitly initializes the quiz when entering it.
+  quizIndex = 0;
+  questionAnswered = false;
+
+  showScreen('quiz');
+  loadQuiz();
+}
+
 function loadQuiz() {
   questionAnswered = false;
+
   const q = questions[quizIndex];
 
   document.getElementById('quizCount').textContent =
-    `QUESTION ${quizIndex+1} OF ${questions.length}`;
+    `QUESTION ${quizIndex + 1} OF ${questions.length}`;
+
   document.getElementById('question').textContent = q.q;
   document.getElementById('quizFeedback').textContent = '';
   document.getElementById('nextQuestion').style.display = 'none';
+
+  document.getElementById('progress3').style.width =
+    (66 + (quizIndex / questions.length) * 34) + '%';
 
   const options = document.getElementById('quizOptions');
   options.innerHTML = '';
 
   q.options.forEach(option => {
     const button = document.createElement('button');
+
     button.className = 'quiz-option';
     button.textContent = option;
     button.onclick = () => chooseAnswer(button,option);
+
     options.appendChild(button);
   });
 }
 
 function chooseAnswer(button,answer) {
   if (questionAnswered) return;
+
   questionAnswered = true;
 
   const correct = questions[quizIndex].answer;
@@ -753,92 +1024,130 @@ function chooseAnswer(button,answer) {
 
   allOptions.forEach(option => {
     option.disabled = true;
-    if (option.textContent === correct) option.classList.add('correct');
+
+    if (option.textContent === correct) {
+      option.classList.add('correct');
+    }
   });
 
+  const feedback = document.getElementById('quizFeedback');
+
   if (answer === correct) {
-    document.getElementById('quizFeedback').textContent = 'Correct! You know your stuff ✦';
+    feedback.textContent = 'You know me so well! ❤️';
+    feedback.style.color = '#a8e6bd';
   } else {
     button.classList.add('wrong');
-    document.getElementById('quizFeedback').textContent =
-      `The answer was ${correct}. On to the next one!`;
+    feedback.textContent = 'Not quite! But I hope you know now ❤️';
+    feedback.style.color = '#f3a6bd';
   }
 
   document.getElementById('nextQuestion').style.display = 'inline-block';
 }
 
 function advanceQuiz() {
+  if (!questionAnswered) return;
+
   quizIndex++;
+
   if (quizIndex < questions.length) {
     loadQuiz();
   } else {
-    document.querySelector('#quiz .progress-fill').style.width = '100%';
+    // This is the final transition to the third digit.
+    document.getElementById('progress3').style.width = '100%';
     showScreen('reward3');
   }
 }
 
-// FINAL LOCK
+
+// FINAL LOCKED DOOR
+
+function openLock() {
+  document.getElementById('codeInput').value = '';
+  document.getElementById('lockFeedback').textContent = '';
+  document.getElementById('door').classList.remove('open');
+  document.getElementById('codeInput').disabled = false;
+  document.getElementById('unlockButton').disabled = false;
+
+  showScreen('lock');
+}
+
 function unlockDoor() {
   const input = document.getElementById('codeInput');
   const feedback = document.getElementById('lockFeedback');
 
-  if (input.value === '707') {
-    feedback.textContent = 'Code accepted. The door is opening...';
+  const code = input.value.trim();
+
+  if (code === '707') {
+    feedback.textContent = 'Code accepted. The door is opening... ❤️';
     feedback.style.color = '#a8e6bd';
+
     input.disabled = true;
-    document.querySelector('#lock button').disabled = true;
+    document.getElementById('unlockButton').disabled = true;
 
     document.getElementById('door').classList.add('open');
 
     setTimeout(() => {
       showScreen('reveal');
       launchConfetti();
-    },1400);
+    },1500);
+
   } else {
-    feedback.textContent = 'That code did not work. Think back to your three rewards!';
+    feedback.textContent = 'Not quite! Try another combination...';
     feedback.style.color = '#f3a6bd';
+
     input.value = '';
     input.focus();
   }
 }
 
-document.getElementById('codeInput').addEventListener('keydown',e => {
-  if (e.key === 'Enter') unlockDoor();
+document.getElementById('codeInput').addEventListener('keydown',event => {
+  if (event.key === 'Enter') unlockDoor();
 });
 
-// CONFETTI
+
+// FINAL CONFETTI
+
 function launchConfetti() {
   const colors = ['#f08ab5','#d7a2ed','#fff0f7','#e8c39e'];
 
-  for (let i=0;i<85;i++) {
+  for (let i = 0; i < 85; i++) {
     const piece = document.createElement('div');
+
     piece.style.position = 'fixed';
-    piece.style.left = Math.random()*100+'vw';
+    piece.style.left = Math.random() * 100 + 'vw';
     piece.style.top = '-15px';
     piece.style.width = '7px';
     piece.style.height = '11px';
     piece.style.borderRadius = '2px';
-    piece.style.background = colors[Math.floor(Math.random()*colors.length)];
+    piece.style.background =
+      colors[Math.floor(Math.random() * colors.length)];
     piece.style.zIndex = '10';
     piece.style.pointerEvents = 'none';
+
     document.body.appendChild(piece);
 
-    const duration = 2200 + Math.random()*2200;
-    const drift = (Math.random()-.5)*240;
+    const duration = 2200 + Math.random() * 2200;
+    const drift = (Math.random() - .5) * 240;
 
     piece.animate([
-      {transform:'translate(0,0) rotate(0deg)',opacity:1},
-      {transform:`translate(${drift}px,110vh) rotate(${Math.random()*900}deg)`,opacity:.2}
+      {
+        transform:'translate(0,0) rotate(0deg)',
+        opacity:1
+      },
+      {
+        transform:`translate(${drift}px,110vh) rotate(${Math.random()*900}deg)`,
+        opacity:.2
+      }
     ],{
       duration,
       easing:'ease-in',
       fill:'forwards'
     });
 
-    setTimeout(() => piece.remove(),duration+100);
+    setTimeout(() => piece.remove(),duration + 100);
   }
 }
-</script>
 
+</script>
 </body>
 </html>
